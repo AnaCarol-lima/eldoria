@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#28364b;--deep:#19283b;--mint:#b9e6c9;--cream:#fff8e9;--gold:#f4c96b;--purple:#8172b8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#e4f4e5 0,#c7e5d3 35%,#a9cfc7 100%);color:var(--ink);font-family:Nunito,system-ui,sans-serif;display:grid;place-items:center;padding:22px}.game-shell{width:min(1060px,100%);background:var(--cream);border:5px solid #fff;border-radius:24px;box-shadow:0 18px 55px #29445b30;overflow:hidden;position:relative}.topbar{height:66px;padding:0 25px;display:flex;align-items:center;justify-content:space-between;background:#fffdf6;border-bottom:2px solid #e9e5d6}.brand{font-family:'Press Start 2P',monospace;font-size:13px;color:#4d795f;text-decoration:none}.subtitle{font-family:'Press Start 2P',monospace;font-size:9px;letter-spacing:1px;color:#9b8c79}.sound-button,.small-button{border:1px solid #d8d3c2;background:#fffaf0;border-radius:999px;padding:9px 14px;color:#52634f;font-weight:800;cursor:pointer}.screen{min-height:570px;padding:42px 6%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.hidden{display:none!important}.start-screen{background:linear-gradient(#d9f0dbdd,#f8f1d8e8),repeating-linear-gradient(90deg,#fff0 0 38px,#ffffff18 38px 39px)}.title-art{position:relative;margin:8px 0 18px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:4px;color:#8b9c70;margin:0 0 14px}.title-art h1{font-family:'Press Start 2P',monospace;font-size:clamp(38px,8vw,76px);line-height:1.35;margin:0;color:#477c5d;text-shadow:4px 4px 0 #f3cf79,8px 8px 0 #7e9e79}.title-sub{font-family:'Press Start 2P',monospace;font-size:clamp(9px,1.7vw,13px);letter-spacing:2px;color:#8873a7;margin:23px 0 13px}.crystal-row{display:flex;justify-content:center;gap:22px;color:#7e9cd5;font-size:25px;text-shadow:0 0 12px #8fb9e8}.crystal-row span:nth-child(2){color:#d5a5d5}.crystal-row span:nth-child(3){color:#78bda4}.sparkle{position:absolute;color:#d8ad4e;font-size:30px}.sparkle-one{left:-55px;top:12px}.sparkle-two{right:-55px;bottom:15px}.intro{max-width:580px;font-size:17px;line-height:1.7;color:#657466;margin:12px 0 25px}.primary-button{background:#527f61;color:white;border:0;border-bottom:5px solid #365c45;border-radius:12px;padding:17px 25px;font-family:'Press Start 2P',monospace;font-size:11px;line-height:1.8;cursor:pointer;box-shadow:0 5px 15px #385b4930;transition:transform .15s}.primary-button:hover{transform:translateY(-2px);background:#60916f}.primary-button:active{transform:translateY(3px);border-bottom-width:2px}.primary-button span{color:#f7d47e;margin-left:8px}.hint{font-size:12px;color:#9a9a83;margin-top:22px}.game-screen{padding:22px 3% 18px;min-height:570px;background:#f9f4e5}.hud{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}.hud-item{display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid #e7dfc9;border-radius:10px;padding:9px 12px;font-size:10px;font-weight:900;letter-spacing:1px;color:#8a8b73}.hud-item strong{font-size:15px;color:#425c4b}.hud-icon{font-size:18px;color:#d77b84}.coin-icon{color:#e7b94d}.crystal-icon{color:#7a9dd4}.level-name{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}.level-name strong{font-size:10px}.canvas-wrap{position:relative;width:100%;border:5px solid #fff;border-radius:12px;overflow:hidden;box-shadow:0 7px 20px #4a654422;background:#b9e5dc}canvas{display:block;width:100%;height:auto;image-rendering:pixelated}.game-message{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);padding:18px 24px;background:#fff9e9ee;border:3px solid #fff;border-radius:14px;color:#456b51;font-family:'Press Start 2P',monospace;font-size:13px;line-height:1.8;box-shadow:0 5px 20px #263c3a44}.game-footer{width:100%;display:flex;align-items:center;justify-content:center;gap:28px;margin-top:13px;font-size:11px;font-weight:900;color:#71816e}.game-footer span{display:flex;gap:7px;align-items:center}.game-footer small{font-size:9px;color:#a59d88}.small-button{margin-left:auto}.end-screen{background:linear-gradient(150deg,#e4f2df,#fff2d7)}.end-symbol{font-size:65px;color:#e4bd60;text-shadow:0 0 22px #e9ce80}.end-screen h2{font-family:'Press Start 2P',monospace;font-size:clamp(19px,4vw,30px);line-height:1.6;color:#507b5d;margin:0 0 12px}.end-screen>p:not(.eyebrow){color:#71816e;font-size:16px}.result-stats{display:flex;gap:18px;align-items:center;margin:16px 0 24px;padding:13px 20px;border:1px solid #e2ddc8;border-radius:10px;background:#fff9}.result-stats span{font-size:10px;font-weight:900;letter-spacing:1px;color:#929078}.result-stats strong{font-size:20px;color:#d5a84b}.text-button{margin-top:14px;border:0;background:none;color:#74856e;text-decoration:underline;cursor:pointer;font-weight:800}.page-footer{text-align:center;padding:13px;background:#fffdf6;color:#9b9a82;font-size:11px}.page-footer span{color:#d7ad5d}@media(max-width:620px){body{padding:8px}.game-shell{border-width:3px;border-radius:16px}.topbar{padding:0 12px;height:58px}.brand{font-size:10px}.subtitle{font-size:7px}.sound-button{font-size:10px;padding:7px}.screen{min-height:500px;padding:30px 5%}.hud-item{padding:7px;font-size:8px;gap:5px}.hud-item strong{font-size:12px}.level-name strong{font-size:8px}.game-footer{gap:10px;font-size:9px;flex-wrap:wrap}.game-footer small{font-size:8px}.small-button{margin-left:0}.intro{font-size:15px}.sparkle-one{left:-27px}.sparkle-two{right:-27px}}
+
+/* Seleção de personagens: cartões grandes e simples para escolher antes de jogar. */
+.choose-title{font-family:'Press Start 2P',monospace;font-size:10px;line-height:1.8;color:#657b5e;margin:8px 0 14px}
+.character-choices{display:flex;justify-content:center;gap:16px;width:min(420px,100%);margin-bottom:8px}
+.character-card{width: min(190px,48%);min-height:132px;padding:12px 10px;border:3px solid #e4dfcb;border-bottom-width:5px;border-radius:12px;background:#fffdf5;color:#53684f;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-family:Nunito,system-ui,sans-serif;transition:transform .12s,border-color .12s,background .12s}
+.character-card:hover{transform:translateY(-2px)}
+.character-card.selected{border-color:#75a77d;background:#eff8e9;box-shadow:0 0 0 3px #75a77d25}
+.character-card strong{font-family:'Press Start 2P',monospace;font-size:11px;letter-spacing:1px}
+.character-card small{font-size:11px;color:#87917a;font-weight:800}
+.mini-sprite{display:block;width:34px;height:48px;position:relative;image-rendering:pixelated;background-repeat:no-repeat}
+/* Avatares CSS em blocos para o menu não depender de imagens externas. */
+.nino-sprite{background:linear-gradient(#477d62 0 0) 6px 2px/22px 17px no-repeat,linear-gradient(#f0c18e 0 0) 10px 14px/16px 15px no-repeat,linear-gradient(#315d70 0 0) 5px 27px/23px 14px no-repeat,linear-gradient(#c85f62 0 0) 8px 27px/19px 5px no-repeat,linear-gradient(#493d4b 0 0) 7px 41px/10px 5px no-repeat,linear-gradient(#493d4b 0 0) 20px 41px/10px 5px no-repeat}
+.nina-sprite{background:linear-gradient(#8055a4 0 0) 6px 2px/22px 17px no-repeat,linear-gradient(#f1c5a8 0 0) 10px 14px/16px 15px no-repeat,linear-gradient(#554a83 0 0) 5px 27px/23px 14px no-repeat,linear-gradient(#bd668d 0 0) 7px 10px/8px 13px no-repeat,linear-gradient(#493d4b 0 0) 7px 41px/10px 5px no-repeat,linear-gradient(#493d4b 0 0) 20px 41px/10px 5px no-repeat}
+.character-description{font-size:12px;color:#8a927b;margin:4px 0 15px;min-height:18px}
+.player-name{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.player-name strong{font-family:'Press Start 2P',monospace;font-size:10px;color:#765d9b}
+.canvas-wrap{image-rendering:pixelated}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;}
+@media(max-width:620px){.character-card{min-height:120px}.character-card small{font-size:10px}.choose-title{font-size:8px}.character-description{font-size:11px}.player-name{display:none}}
+
+
+/* Conquistas, chaves e personagem secreto desbloqueável. */
+.achievement-status{max-width:620px;margin:4px 0 14px;padding:8px 12px;border:2px dashed #d9c58d;border-radius:8px;background:#fff9e7;color:#887044;font-family:'Press Start 2P',monospace;font-size:7px;line-height:1.9}
+.secondary-game-button{margin-top:12px;padding:12px 16px;border:3px solid #8c79b2;border-bottom-width:5px;border-radius:9px;background:#eee7ff;color:#5d4d83;font-family:'Press Start 2P',monospace;font-size:8px;line-height:1.7;cursor:pointer}
+.secondary-game-button:hover{background:#e1d5ff;transform:translateY(-1px)}
+.key-icon{color:#d6a33e}
+.achievement-toast{position:absolute;z-index:5;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 16px;border:3px solid #fff0b5;background:#554879;color:#fff4b4;border-radius:5px;box-shadow:4px 4px 0 #302746;font-family:'Press Start 2P',monospace;font-size:9px;line-height:1.8;text-align:center;image-rendering:pixelated}
+.luma-sprite{background:linear-gradient(#4ab8b0 0 0) 6px 2px/22px 17px no-repeat,linear-gradient(#f2c99e 0 0) 10px 14px/16px 15px no-repeat,linear-gradient(#287c83 0 0) 5px 27px/23px 14px no-repeat,linear-gradient(#e5b84f 0 0) 7px 10px/8px 13px no-repeat,linear-gradient(#493d4b 0 0) 7px 41px/10px 5px no-repeat,linear-gradient(#493d4b 0 0) 20px 41px/10px 5px no-repeat}
+.character-choices{flex-wrap:wrap}
+.character-card{image-rendering:pixelated}
+.canvas-wrap{border-radius:4px;box-shadow:5px 5px 0 #b7aa8d}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges}
+
+/* LOJA, personalização e portais dos mundos secretos — atualização 6.0 */
+.menu-actions{display:flex;flex-direction:column;align-items:center;gap:9px;width:min(330px,100%)}
+.menu-actions .primary-button,.menu-actions .secondary-game-button{width:100%;margin:0}
+.secret-worlds-panel{width:min(660px,100%);margin:18px 0 4px;padding:14px;border:2px dashed #d7c797;border-radius:12px;background:#fff9e9}
+.secret-worlds-panel h2{font-family:'Press Start 2P',monospace;font-size:9px;color:#7b6b8e;margin:2px 0 8px}
+.secret-worlds-panel p{font-size:12px;color:#91866e;margin:0 0 12px}
+.secret-world-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.secret-world-button{border:2px solid #ded5bd;border-bottom-width:4px;border-radius:8px;padding:10px 7px;background:#fff;color:#655a76;font-weight:900;font-size:11px;cursor:pointer}
+.secret-world-button:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.5)}
+.secret-world-button.unlocked{border-color:#9e8bc5;background:#f2edff}
+.shop-screen{align-items:center;justify-content:flex-start;gap:12px}
+.shop-heading h2{font-family:'Press Start 2P',monospace;font-size:clamp(15px,3vw,23px);line-height:1.7;color:#5d6f64;margin:3px 0 8px}
+.shop-heading>p:not(.eyebrow){font-size:13px;color:#8b8c79;margin:4px}
+.shop-wallet{margin:12px auto;padding:10px 14px;border:2px dashed #d8bd75;border-radius:8px;background:#fff8df;color:#8a7040;font-size:11px;font-weight:900}
+.shop-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.shop-tab{padding:10px 13px;border:2px solid #ded9c8;border-bottom-width:4px;border-radius:8px;background:#fffdf5;color:#6c6b60;font-weight:900;cursor:pointer}
+.shop-tab.selected{background:#edf5e8;border-color:#88ad83;color:#55744f}
+.shop-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;width:min(680px,100%);margin:4px 0}
+.shop-card{min-height:155px;padding:13px 10px;border:2px solid #e5dfcc;border-bottom-width:5px;border-radius:10px;background:#fffdf6;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:7px;text-align:center}
+.shop-card .shop-emoji{font-size:32px;line-height:1.3}
+.shop-card strong{font-size:12px;color:#5d6d5a}
+.shop-card small{font-size:10px;color:#96917d;line-height:1.4}
+.shop-card button{width:100%;padding:8px 5px;border:0;border-radius:6px;background:#e9e2f7;color:#655282;font-weight:900;font-size:11px;cursor:pointer}
+.shop-card button:disabled{background:#e8e6df;color:#96938a;cursor:not-allowed}
+.shop-feedback{min-height:18px;color:#7c795f;font-size:12px;font-weight:800}
+@media(max-width:620px){.secret-worlds-panel{padding:10px}.shop-items{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-tab{font-size:10px;padding:9px}.shop-wallet{font-size:9px}}

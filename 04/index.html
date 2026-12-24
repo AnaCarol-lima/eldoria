@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELDORIA — The Lost Crystals</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio">✦ ELDORIA</a>
+      <span class="subtitle">THE LOST CRYSTALS</span>
+      <button id="soundButton" class="sound-button" aria-label="Ativar ou desativar sons">♫ Som: ligado</button>
+    </header>
+
+    <!-- TELA INICIAL: apresenta a história e permite escolher Nino ou Nina. -->
+    <section id="startScreen" class="screen start-screen">
+      <div class="title-art">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <p class="eyebrow">UMA AVENTURA MÁGICA</p>
+        <h1>ELDORIA</h1>
+        <p class="title-sub">THE LOST CRYSTALS</p>
+        <div class="crystal-row" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></div>
+      </div>
+      <p class="intro">Os cristais da harmonia desapareceram. Escolha seu aventureiro e atravesse mundos encantados para restaurar a magia de Eldoria!</p>
+
+      <h2 class="choose-title">QUEM VAI AVENTURAR-SE?</h2>
+      <div class="character-choices">
+        <button id="chooseNino" class="character-card selected" type="button" aria-pressed="true">
+          <span class="mini-sprite nino-sprite" aria-hidden="true"></span>
+          <strong>NINO</strong>
+          <small>O guardião aprendiz</small>
+        </button>
+        <button id="chooseNina" class="character-card" type="button" aria-pressed="false">
+          <span class="mini-sprite nina-sprite" aria-hidden="true"></span>
+          <strong>NINA</strong>
+          <small>A exploradora mágica</small>
+        </button>
+      </div>
+      <p id="characterDescription" class="character-description">Nino usa seu capuz verde e amuleto para explorar Eldoria.</p>
+      <button id="startButton" class="primary-button">COMEÇAR A AVENTURA <span>➜</span></button>
+      <p class="hint">Use ← → ou A/D para andar · Espaço ou ↑ para pular</p>
+    </section>
+
+    <!-- TELA DO JOGO: mostra informações da fase e o cenário em pixel art. -->
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="hud">
+        <div class="hud-item"><span class="hud-icon">♥</span><span>VIDAS</span><strong id="livesValue">3</strong></div>
+        <div class="hud-item"><span class="hud-icon coin-icon">●</span><span>MOEDAS</span><strong id="coinsValue">0</strong></div>
+        <div class="hud-item"><span class="hud-icon crystal-icon">◆</span><span>CRISTAIS</span><strong id="crystalsValue">0/1</strong></div>
+        <div class="hud-item player-name"><span>AVENTUREIRO</span><strong id="playerNameValue">NINO</strong></div>
+        <div class="hud-item level-name"><span id="levelNumber">FASE 1/5</span><strong id="levelTitle">FLORESTA ENCANTADA</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="480" height="270" aria-label="Jogo de plataforma Eldoria"></canvas>
+        <div id="message" class="game-message hidden"></div>
+      </div>
+      <div class="game-footer">
+        <span>← → / A D <small>MOVER</small></span>
+        <span>ESPAÇO / ↑ <small>PULAR</small></span>
+        <button id="restartButton" class="small-button">↻ Reiniciar fase</button>
+      </div>
+    </section>
+
+    <!-- TELA FINAL: aparece quando o jogador vence ou perde uma fase. -->
+    <section id="endScreen" class="screen end-screen hidden">
+      <div class="end-symbol" id="endSymbol">✦</div>
+      <p class="eyebrow" id="endEyebrow">FASE CONCLUÍDA</p>
+      <h2 id="endTitle">VOCÊ CONSEGUIU!</h2>
+      <p id="endText">O primeiro cristal voltou a brilhar.</p>
+      <div class="result-stats"><span>MOEDAS COLETADAS</span><strong id="finalCoins">0</strong></div>
+      <button id="playAgainButton" class="primary-button"><span id="endButtonLabel">PRÓXIMO MUNDO</span> <span>➜</span></button>
+      <button id="homeButton" class="text-button">Voltar ao início</button>
+    </section>
+    <footer class="page-footer">Um pequeno mundo mágico espera por você. <span>✧</span></footer>
+  </main>
+
+  <!-- Cada arquivo cuida de uma parte: personagem, fases e funcionamento geral. -->
+  <script src="js/player.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

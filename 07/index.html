@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELDORIA — The Lost Crystals</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio">✦ ELDORIA</a>
+      <span class="subtitle">THE LOST CRYSTALS</span>
+      <button id="soundButton" class="sound-button" aria-label="Ativar ou desativar sons">♫ Som: ligado</button>
+    </header>
+
+    <!-- TELA INICIAL: apresenta a história e permite escolher Nino ou Nina. -->
+    <section id="startScreen" class="screen start-screen">
+      <div class="title-art">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <p class="eyebrow">UMA AVENTURA MÁGICA</p>
+        <h1>ELDORIA</h1>
+        <p class="title-sub">THE LOST CRYSTALS</p>
+        <div class="crystal-row" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></div>
+      </div>
+      <p class="intro">Os cristais da harmonia desapareceram. Escolha seu aventureiro e atravesse mundos encantados para restaurar a magia de Eldoria!</p>
+
+      <h2 class="choose-title">SEU AVENTUREIRO</h2>
+      <div class="selected-character-panel">
+        <div id="selectedCharacterPortrait" class="selected-character-portrait nino-sprite" aria-hidden="true"></div>
+        <div class="selected-character-info">
+          <strong id="selectedCharacterName">NINO</strong>
+          <p id="characterDescription" class="character-description">Nino usa seu capuz verde e amuleto para explorar Eldoria.</p>
+        </div>
+        <button id="openCharacterPicker" class="secondary-game-button" type="button">ESCOLHER PERSONAGEM</button>
+      </div>
+      <div id="characterPicker" class="character-picker hidden">
+        <p class="picker-heading">ESCOLHA QUEM VAI AVENTURAR-SE</p>
+        <div class="character-choices">
+          <button id="chooseNino" class="character-card selected" type="button" aria-pressed="true"><span class="mini-sprite nino-sprite" aria-hidden="true"></span><strong>NINO</strong><small>O guardião aprendiz</small></button>
+          <button id="chooseNina" class="character-card" type="button" aria-pressed="false"><span class="mini-sprite nina-sprite" aria-hidden="true"></span><strong>NINA</strong><small>A exploradora mágica</small></button>
+          <button id="chooseLuma" class="character-card hidden" type="button" aria-pressed="false"><span class="mini-sprite luma-sprite" aria-hidden="true"></span><strong>LUMA</strong><small>A guardiã da luz · 9 chaves</small></button>
+          <button id="chooseAyla" class="character-card hidden" type="button" aria-pressed="false"><span class="mini-sprite ayla-sprite" aria-hidden="true"></span><strong>AYLA</strong><small>Guardiã das estrelas · 15 chaves</small></button>
+          <button id="chooseTheo" class="character-card hidden" type="button" aria-pressed="false"><span class="mini-sprite theo-sprite" aria-hidden="true"></span><strong>THEO</strong><small>Explorador dourado · 18 chaves</small></button>
+        </div>
+        <button id="closeCharacterPicker" class="text-button" type="button">CONCLUIR ESCOLHA</button>
+      </div>
+      <p id="achievementStatus" class="achievement-status">CHAVES: 0 · 3: PET · 6: MAPA EXTRA · 9: NOVA PERSONAGEM</p>
+      <div class="menu-actions">
+        <button id="startButton" class="primary-button">ABRIR MAPA <span>➜</span></button>
+        <button id="openShopButton" class="secondary-game-button" type="button">✧ LOJA DE ELDORIA</button>
+      </div>
+      <p class="hint">Use ← → ou A/D para andar · Espaço ou ↑ para pular</p>
+    </section>
+
+    <!-- MAPA: escolha uma fase desbloqueada ou entre em um portal secreto. -->
+    <section id="mapScreen" class="screen map-screen hidden">
+      <div class="map-heading"><p class="eyebrow">SUA JORNADA</p><h2>MAPA DE ELDORIA</h2><p>Escolha um caminho e descubra o que existe além das montanhas.</p></div>
+      <div id="worldMap" class="world-map">
+        <div class="map-path" aria-hidden="true"></div>
+        <div id="mapNodes" class="map-nodes"></div>
+      </div>
+      <section class="secret-worlds-panel map-secret-panel"><h2>✦ PORTAIS SECRETOS</h2><p>Reúna chaves para revelar novos mundos.</p><div id="secretWorldButtons" class="secret-world-buttons"></div></section>
+      <button id="mapBackButton" class="text-button" type="button">← VOLTAR À VILA</button>
+    </section>
+
+    <!-- LOJA: itens comprados com moedas permanentes e liberados por conquistas. -->
+    <section id="shopScreen" class="screen shop-screen hidden">
+      <div class="shop-heading">
+        <p class="eyebrow">TESOUROS E PERSONALIZAÇÃO</p>
+        <h2>LOJA DE ELDORIA</h2>
+        <p>Use suas moedas e conquistas para montar sua aventura!</p>
+        <div class="shop-wallet">🪙 MOEDAS GUARDADAS: <strong id="bankCoinsValue">0</strong> · ⚿ CHAVES: <strong id="shopKeysValue">0</strong></div>
+      </div>
+      <div class="shop-tabs" role="group" aria-label="Categorias da loja">
+        <button class="shop-tab selected" data-shop-tab="pets">🐾 PETS</button>
+        <button class="shop-tab" data-shop-tab="characters">🧙 PERSONAGENS</button>
+        <button class="shop-tab" data-shop-tab="outfits">👑 ROUPAS</button>
+      </div>
+      <div id="shopItems" class="shop-items"></div>
+      <p id="shopFeedback" class="shop-feedback" aria-live="polite">Escolha um item para desbloquear ou equipar.</p>
+      <button id="closeShopButton" class="text-button" type="button">← VOLTAR À VILA</button>
+    </section>
+
+    <!-- TELA DO JOGO: mostra informações da fase e o cenário em pixel art. -->
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="hud">
+        <div class="hud-item"><span class="hud-icon">♥</span><span>VIDAS</span><strong id="livesValue">3</strong></div>
+        <div class="hud-item"><span class="hud-icon coin-icon">●</span><span>MOEDAS</span><strong id="coinsValue">0</strong></div>
+        <div class="hud-item"><span class="hud-icon crystal-icon">◆</span><span>CRISTAIS</span><strong id="crystalsValue">0/1</strong></div>
+        <div class="hud-item"><span class="hud-icon key-icon">⚿</span><span>CHAVES</span><strong id="keysValue">0</strong></div>
+        <div class="hud-item player-name"><span>AVENTUREIRO</span><strong id="playerNameValue">NINO</strong></div>
+        <div class="hud-item level-name"><span id="levelNumber">FASE 1/5</span><strong id="levelTitle">FLORESTA ENCANTADA</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="480" height="270" aria-label="Jogo de plataforma Eldoria"></canvas>
+        <div id="message" class="game-message hidden"></div>
+        <div id="achievementToast" class="achievement-toast hidden" role="status"></div>
+      </div>
+      <div class="game-footer">
+        <span>← → / A D <small>MOVER</small></span>
+        <span>ESPAÇO / ↑ <small>PULAR</small></span>
+        <button id="restartButton" class="small-button">↻ Reiniciar fase</button>
+        <button id="exitGameButton" class="small-button exit-button" type="button">✕ Sair</button>
+      </div>
+    </section>
+
+    <!-- TELA FINAL: aparece quando o jogador vence ou perde uma fase. -->
+    <section id="endScreen" class="screen end-screen hidden">
+      <div class="end-symbol" id="endSymbol">✦</div>
+      <p class="eyebrow" id="endEyebrow">FASE CONCLUÍDA</p>
+      <h2 id="endTitle">VOCÊ CONSEGUIU!</h2>
+      <p id="endText">O primeiro cristal voltou a brilhar.</p>
+      <div class="result-stats"><span>MOEDAS COLETADAS</span><strong id="finalCoins">0</strong></div>
+      <button id="playAgainButton" class="primary-button"><span id="endButtonLabel">PRÓXIMO MUNDO</span> <span>➜</span></button>
+      <button id="homeButton" class="text-button">Voltar ao mapa</button>
+    </section>
+    <footer class="page-footer">Um pequeno mundo mágico espera por você. <span>✧</span></footer>
+  </main>
+
+  <!-- Cada arquivo cuida de uma parte: personagem, fases e funcionamento geral. -->
+  <script src="js/player.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

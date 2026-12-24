@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELDORIA — The Lost Crystals</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio">✦ ELDORIA</a>
+      <span class="subtitle">THE LOST CRYSTALS</span>
+      <button id="soundButton" class="sound-button" aria-label="Ativar ou desativar sons">♫ Som: ligado</button>
+    </header>
+
+    <section id="startScreen" class="screen start-screen">
+      <div class="title-art">
+        <div class="sparkle sparkle-one">✦</div>
+        <div class="sparkle sparkle-two">✧</div>
+        <p class="eyebrow">UMA AVENTURA MÁGICA</p>
+        <h1>ELDORIA</h1>
+        <p class="title-sub">THE LOST CRYSTALS</p>
+        <div class="crystal-row" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span></div>
+      </div>
+      <p class="intro">Os cristais da harmonia desapareceram. Ajude Nilo a atravessar mundos encantados e restaurar a magia de Eldoria!</p>
+      <button id="startButton" class="primary-button">COMEÇAR A AVENTURA <span>➜</span></button>
+      <p class="hint">Use as setas ou A/D para andar · Espaço para pular</p>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <div class="hud">
+        <div class="hud-item"><span class="hud-icon">♥</span><span>VIDAS</span><strong id="livesValue">3</strong></div>
+        <div class="hud-item"><span class="hud-icon coin-icon">●</span><span>MOEDAS</span><strong id="coinsValue">0</strong></div>
+        <div class="hud-item"><span class="hud-icon crystal-icon">◆</span><span>CRISTAIS</span><strong id="crystalsValue">0/1</strong></div>
+        <div class="hud-item level-name"><span>FASE 1</span><strong>FLORESTA ENCANTADA</strong></div>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Jogo de plataforma Eldoria"></canvas>
+        <div id="message" class="game-message hidden"></div>
+      </div>
+      <div class="game-footer">
+        <span>← → / A D <small>MOVER</small></span>
+        <span>ESPAÇO <small>PULAR</small></span>
+        <button id="restartButton" class="small-button">↻ Reiniciar fase</button>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen end-screen hidden">
+      <div class="end-symbol" id="endSymbol">✦</div>
+      <p class="eyebrow" id="endEyebrow">FASE CONCLUÍDA</p>
+      <h2 id="endTitle">VOCÊ CONSEGUIU!</h2>
+      <p id="endText">O primeiro cristal voltou a brilhar.</p>
+      <div class="result-stats"><span>MOEDAS COLETADAS</span><strong id="finalCoins">0</strong></div>
+      <button id="playAgainButton" class="primary-button">JOGAR NOVAMENTE <span>➜</span></button>
+      <button id="homeButton" class="text-button">Voltar ao início</button>
+    </section>
+    <footer class="page-footer">Um pequeno mundo mágico espera por você. <span>✧</span></footer>
+  </main>
+  <script src="js/player.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
